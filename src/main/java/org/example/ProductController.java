@@ -1,6 +1,5 @@
 package org.example;
 
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -8,8 +7,11 @@ import java.util.List;
 @RestController
 public class ProductController {
 
-    @Autowired
-    private ProductService productService;
+    private final ProductService productService;
+
+    public ProductController(ProductService productService) {
+        this.productService = productService;
+    }
 
     @GetMapping("/products/tutorial2/{id}")
     public Product getById(@PathVariable Long id) {
@@ -36,12 +38,15 @@ public class ProductController {
 
     @DeleteMapping("/products/{id}")
     public void deleteProduct(@PathVariable Long id) {
+
         productService.deleteProduct(id);
     }
+
     @GetMapping("/products/search")
     public List<Product> search(@RequestParam String name) {
         return productService.findByName(name);
     }
+
     @GetMapping("/products/summaries")
     public List<String> getSummaries() {
         return productService.getAllSummaries();
